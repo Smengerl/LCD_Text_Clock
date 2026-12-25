@@ -73,6 +73,30 @@ Printer settings:
 - Use ironing to get a nice clean look on top of the pushbutton baseplate and cover
 - No rafts/brim etc. reguired for any model.
 
+### Print time and material
+
+**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PETG, 15 % grid infill, no supports. The two `_nobuttons` files are unchanged and not pre-oriented: follow the orientation column.
+
+The STL files are already turned into print orientation: load them as they are (the picture shows each part on the bed). Times and weights are slicer estimates, not measured prints.
+
+**With push buttons**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `Upper_part.stl` | <img src="print/png/Upper_part.png" width="200"/> | 1 | as loaded | 1 h 17 min | 37 g |
+| `Lower_part.stl` | <img src="print/png/Lower_part.png" width="200"/> | 1 | as loaded | 59 min | 28 g |
+| `Pushbutton_base.stl` | <img src="print/png/Pushbutton_base.png" width="200"/> | 1 | as loaded | 20 min | 5.1 g |
+| `Pushbutton_cover.stl` | <img src="print/png/Pushbutton_cover.png" width="200"/> | 1 | as loaded | 20 min | 3.3 g |
+| **Total** | | | | **2 h 57 min** | **74 g** |
+
+**Without push buttons**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `Upper_part_nobuttons.stl` | <img src="print/png/Upper_part_nobuttons.png" width="200"/> | 1 | turn over (−Z up) | 1 h 12 min | 39 g |
+| `Lower_part_nobuttons.stl` | <img src="print/png/Lower_part_nobuttons.png" width="200"/> | 1 | as exported | 55 min | 28 g |
+| **Total** | | | | **2 h 07 min** | **67 g** |
+
 ### Required parts
 
 | Name              | Spec                          | Required | Notes |
