@@ -83,28 +83,28 @@ The STL files are already turned into print orientation: load them as they are (
 
 | Part | On the print bed | Qty | Orientation | Time each | Weight each |
 | ---- | ---------------- | --- | ----------- | --------- | ----------- |
-| `Upper_part.stl` | <img src="print/png/Upper_part.png" width="200"/> | 1 | as loaded | 1 h 17 min | 37 g |
-| `Lower_part.stl` | <img src="print/png/Lower_part.png" width="200"/> | 1 | as loaded | 59 min | 28 g |
+| `Upper_part.stl` | <img src="print/png/Upper_part.png" width="200"/> | 1 | as loaded | 1 h 16 min | 37 g |
+| `Lower_part.stl` | <img src="print/png/Lower_part.png" width="200"/> | 1 | as loaded | 60 min | 29 g |
 | `Pushbutton_base.stl` | <img src="print/png/Pushbutton_base.png" width="200"/> | 1 | as loaded | 20 min | 5.1 g |
 | `Pushbutton_cover.stl` | <img src="print/png/Pushbutton_cover.png" width="200"/> | 1 | as loaded | 20 min | 3.3 g |
-| **Total** | | | | **2 h 57 min** | **74 g** |
+| **Total** | | | | **2 h 56 min** | **74 g** |
 
 **Without push buttons**
 
 | Part | On the print bed | Qty | Orientation | Time each | Weight each |
 | ---- | ---------------- | --- | ----------- | --------- | ----------- |
-| `Upper_part_nobuttons.stl` | <img src="print/png/Upper_part_nobuttons.png" width="200"/> | 1 | as loaded | 1 h 14 min | 39 g |
+| `Upper_part_nobuttons.stl` | <img src="print/png/Upper_part_nobuttons.png" width="200"/> | 1 | as loaded | 1 h 13 min | 39 g |
 | `Lower_part_nobuttons.stl` | <img src="print/png/Lower_part_nobuttons.png" width="200"/> | 1 | as loaded | 56 min | 28 g |
-| **Total** | | | | **2 h 10 min** | **67 g** |
+| **Total** | | | | **2 h 9 min** | **67 g** |
 
 ### Required parts
 
 | Name              | Spec                          | Required | Notes |
 | ----------------- | ----------------------------- | -------- | ------|
-| countersunk screw | M3 5mm, e.g. DIN EN ISO 4762  | 4        | To attach ESP to back of housing |
-| countersunk screw | M3 5mm, e.g. DIN EN ISO 4762  | 4        | To attach display to back of housing |
-| cylinder head screw | M3 10mm | 4        | To fix back and front of housing |
-| semi-transparent acrylic board | max 2mm, 95-100mm * 40-50mm | 1        | Optional, for cleaner look |
+| cylinder head screw | M3×5 mm, e.g. DIN EN ISO 4762 | 4        | To attach ESP to back of housing |
+| cylinder head screw | M3×8 mm, e.g. DIN EN ISO 4762 | 4        | To attach display to front of housing. Without the acrylic plate: M3×5 mm |
+| cylinder head screw | M3×10 mm, e.g. DIN EN ISO 4762 | 4        | To fix back and front of housing |
+| acrylic plate, tinted black | 100 × 49 × 2 mm | 1        | Optional, for cleaner look. Goes in front of the display |
 
 
 
@@ -113,9 +113,9 @@ The STL files are already turned into print orientation: load them as they are (
 
 - The ESP is screwed to the back of the housing.
 - The acrylic plate is glued to the front (optional)
-- The LCD is then fixed via screws to the front
+- The LCD is then fixed to the front with 4 × M3×8. The plate keeps the display about 2 mm further back, so M3×5 would hardly grip. Without the plate use M3×5, because M3×8 can hit the bottom of the holes
 - When using the pushbuttons, click the pushbutton PCB into the baseplate and snap-in the pushbutton top cover. Then slide it into the lower part of the housing  
-- Finally the lower and the upper part of the housing are assembled and tightened via the screws.
+- Finally the lower and the upper part of the housing are assembled and tightened via the screws (4 × M3×10). Tighten gently, the screws cut their thread into the plastic
 - Consider using some hot glue to make sure everything stays in place
 
 
@@ -133,9 +133,9 @@ The STL files are already turned into print orientation: load them as they are (
 
 | Unit price | Quantity | Partname                   | Example   | Notes |
 | ---------- | -------- | -------------------------- | --------- | ----- |
-| 5 USD      | 1        | ESP32 Dev module           | <a href="https://de.aliexpress.com/item/1005006474308440.html">AliExpress</a> | USB-C Version |
-| 5 USD      | 1        | 2004 HD44780 character LCD module | <a href="https://de.aliexpress.com/item/1005006656450425.html">AliExpress</a> | Consider "negative" LCD (colored fonts on black background), as this gives a clean look, esp. when placing under an acrylic plate |
-| 1-2 USD    | 1        | PCF8574 I2C module for LCD | <a href="https://de.aliexpress.com/item/1005006686091415.html">AliExpress</a> | You might want to pick one that has a jumper to enable/disable backlight as we can "misuse" this to dim the backlight via GPIO |
+| 5 USD      | 1        | ESP32 development board, 30 pins, with ESP32-WROOM-32 module | <a href="https://de.aliexpress.com/item/1005006474308440.html">AliExpress</a> | "ESP32 DevKit V1" form factor: about 52 × 28 mm, four mounting holes for M3 at about 47.5 × 23 mm, USB-C, USB chip CH340C. The 38 pin boards (ESP32-DevKitC) do not fit, they have no mounting holes |
+| 5 USD      | 1        | 2004A character LCD module (20 × 4 characters, HD44780 compatible) | <a href="https://de.aliexpress.com/item/1005006656450425.html">AliExpress</a> | Board 98 × 60 mm, mounting holes for M3 at 93 × 55 mm, frame 97 × 39.5 mm. Consider "negative" LCD (colored fonts on black background), as this gives a clean look, esp. when placing under an acrylic plate |
+| 1-2 USD    | 1        | PCF8574 I2C module for LCD (16 pins) | <a href="https://de.aliexpress.com/item/1005006686091415.html">AliExpress</a> | About 42 × 19 mm, soldered to the back of the LCD. The contrast is set through the round hole in the back of the housing. You might want to pick one that has a jumper to enable/disable backlight as we can "misuse" this to dim the backlight via GPIO |
 | 1-2 USD    | Optional | 4 button module            | <a href="https://de.aliexpress.com/item/1005007272677522.html">AliExpress</a> | Optional | Unsolder SMD LED |
 
 Total cost about 10-15 USD!
@@ -143,6 +143,8 @@ Total cost about 10-15 USD!
 
 
 ### Schematics
+
+The drawings show a 38 pin ESP32 board and a 16 × 2 display as placeholders. The pin names are the same on the 30 pin board, only their position differs.
 
 <img src="./schematics/schematics.png" alt="schematics"/>
 

@@ -26,8 +26,10 @@ visualization *Shaded, hidden edges*, *Transparent background* on.
 Check them if the result differs (`fusion_export.py --doc LCD parts`):
 
 - Each of the six parts has a print bed face (`mark`).
-- `_Display`, `_ESP` and `_Button PCB` are excluded from print (`exclude`). A leading `_` alone does not exclude a part.
-- `Upper_part`, `Lower_part`, `_Display` and `_ESP` are visible, all other parts hidden. `full.png` shows the visible ones.
+- `_Display`, `_ESP`, `_Acrylic` and `_Button PCB` are excluded from print (`exclude`). A leading `_` alone does not exclude a part.
+- `Upper_part`, `Lower_part`, `_Display`, `_ESP`, `_Acrylic` and all screws are visible, all other parts hidden. `full.png` shows the visible ones.
+- `Upper_part_nobuttons` and `Lower_part_nobuttons` are bodies without sketches. They do not follow changes of `Upper_part`
+  and `Lower_part`: repeat each change there.
 
 ### After the export
 
