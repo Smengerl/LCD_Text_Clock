@@ -104,7 +104,16 @@ The STL files are already turned into print orientation: load them as they are (
 | cylinder head screw | M3×5 mm, e.g. DIN EN ISO 4762 | 4        | To attach ESP to back of housing |
 | cylinder head screw | M3×8 mm, e.g. DIN EN ISO 4762 | 4        | To attach display to front of housing. Without the acrylic plate: M3×5 mm |
 | cylinder head screw | M3×10 mm, e.g. DIN EN ISO 4762 | 4        | To fix back and front of housing |
-| acrylic plate, tinted black | 100 × 49 × 2 mm | 1        | Optional, for cleaner look. Goes in front of the display. Cutting template: [PDF 1:1](./print/acrylic/acrylic_plate.pdf), [DXF](./print/acrylic/acrylic_plate.dxf), [SVG](./print/acrylic/acrylic_plate.svg) |
+| acrylic plate, tinted black | 100 × 49 × 2 mm | 1        | Optional, for cleaner look. Goes in front of the display, see [Acrylic plate](#acrylic-plate) |
+
+### Acrylic plate
+
+<img src="./print/acrylic/acrylic_plate.png" alt="Acrylic plate, 100 x 49 x 2 mm" width="500"/>
+
+- One piece, 100 × 49 mm, 2 mm thick, tinted black. Straight edges, no holes.
+- The pocket in the housing measures 101 × 50 mm, so there is 0.5 mm clearance on each side. The visible opening is 93 × 39 mm.
+- Leave the protective film on while cutting. Deburr the edges before gluing.
+- Cutting templates: [DXF](./print/acrylic/acrylic_plate.dxf) and [SVG](./print/acrylic/acrylic_plate.svg) for a laser cutter or CNC (cutting line only, in mm), [PDF](./print/acrylic/acrylic_plate.pdf) for cutting by hand. Print the PDF at 100 % (actual size) and check that the outline is exactly 100 mm wide.
 
 
 
@@ -112,7 +121,7 @@ The STL files are already turned into print orientation: load them as they are (
 ### Assembly
 
 - The ESP is screwed to the back of the housing.
-- The acrylic plate is glued to the front (optional)
+- The acrylic plate is placed into the pocket of the front from the inside and glued (optional). Remove the protective film first
 - The LCD is then fixed to the front with 4 × M3×8. The plate keeps the display about 2 mm further back, so M3×5 would hardly grip. Without the plate use M3×5, because M3×8 can hit the bottom of the holes
 - When using the pushbuttons, click the pushbutton PCB into the baseplate and snap-in the pushbutton top cover. Then slide it into the lower part of the housing  
 - Finally the lower and the upper part of the housing are assembled and tightened via the screws (4 × M3×10). Tighten gently, the screws cut their thread into the plastic
@@ -145,11 +154,24 @@ Total cost about 10-15 USD!
 
 ### Schematics
 
-The drawings show a 38 pin ESP32 board and a 16 × 2 display as placeholders. The pin names are the same on the 30 pin board, only their position differs.
+The drawings show the parts from the list above: the 30 pin ESP32 board, the 20 × 4 display and the 4 button module. Go by the labels on your boards, the order of the pins can differ, especially on the button module.
+
+| ESP32 pin | Connected to |
+| --------- | ------------ |
+| D21 (GPIO 21) | SDA of the I2C module |
+| D22 (GPIO 22) | SCL of the I2C module |
+| VIN (5 V) | VCC of the I2C module |
+| GND | GND of the I2C module and of the button module |
+| D32 (GPIO 32) | LED anode pin of the I2C module (jumper removed), for dimming |
+| VP, VN, D34, D35 (GPIO 36, 39, 34, 35) | buttons 1 to 4 (optional) |
+
+The buttons switch to ground. GPIO 34 to 39 have no internal pull-up resistors: if a button triggers by itself, add 10 kΩ from its GPIO to 3V3.
 
 <img src="./schematics/schematics.png" alt="schematics"/>
 
-<img src="./schematics/breadboard.png" alt="schematics"/>
+<img src="./schematics/breadboard.png" alt="breadboard"/>
+
+Fritzing project: [schematics.fzz](./schematics/schematics.fzz)
 
 
 ## Software
