@@ -49,12 +49,14 @@ Check them if the result differs (`fusion_export.py --doc LCD parts`):
   **Version 82 is saved with other visibility** (`Upper_part` hidden, push button parts shown): change it before the export.
 - Named views, one rendering each (`fusion_export.py --doc LCD views`): `front` and `back` show the version with push
   buttons, `iso` the version without. Screws are hidden in the renderings.
+- The printed parts have the material `PETG` (1.27 g/cm3) with their own appearance.
 - `Upper_part_nobuttons` and `Lower_part_nobuttons` are bodies without sketches. They do not follow changes of `Upper_part`
   and `Lower_part`: repeat each change there.
 
 ### After the export
 
 - Look at the pictures, then check `git diff --stat`. An STL can differ only in the order of its triangles: that is not a change.
+  A pale slanted veil over a picture is a Fusion display error: close the design without saving, open it again and repeat.
 - Compare the screws in `README.md` with `fusion_export.py --doc LCD bom` (4 each of M3x5, M3x8, M3x10).
 - If an STL changed, slice it again and update weight and print time in the BOM in `README.md`.
 - The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
