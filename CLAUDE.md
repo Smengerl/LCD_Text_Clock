@@ -22,7 +22,7 @@ The same export in the dialog: **Export all parts to print**, chapter *Pictures*
 visualization *Shaded, hidden edges*, *Transparent background* on.
 
 The cutting template in `print/acrylic` is not part of the export. It shows the component `_Acrylic` (100 x 49 x 2 mm): if the plate
-changes in Fusion, update PDF, DXF and SVG and the size in `README.md`.
+changes in Fusion, update PDF, DXF, SVG and PNG and the size in `README.md`.
 
 ### Settings kept in the Fusion design
 
