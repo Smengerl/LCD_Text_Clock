@@ -17,14 +17,14 @@ A text-based clock using an LCD display with I2C interface on an ESP microcontro
 - [License](#license)
 - [Authors](#authors)
 
-- Displays the current time and date as text like "five minutes to four"
+- Displays the current time and date as text like "five minutes to four" (the firmware texts are German)
 - 16x2, 40*2 or 20x4 character LCD display support
 - Customizable animations
-- Supports buttons to flip between modes showing different informationwhich can be easily extended 
+- Supports buttons to flip between modes showing different information which can be easily extended 
 - Automatic backlight switching and dimming (optional feature) 
 - Automatic time synchronization using NTP
 
-The whole project rather serves as an example how text on a LCD display can be beautifully presented to users and can easily be extended/adapter to match your usecase.
+The whole project rather serves as an example how text on a LCD display can be beautifully presented to users and can easily be extended/adapted to match your usecase.
 
 | Without pushbuttons | With 4 pushbuttons |
 | ---------------------------- | --------------------------------------------------------------------|
@@ -71,7 +71,7 @@ Printer settings:
 - Best experience on my printer was to print the front upside down (the actual front of the case facing the print bed) as this does not require any supports. For a cleaner look you can consider to print it reversed with ironing enabled but note that this requires a lot of support material. 
 - Using fuzzy skin for all outside walls creates a nice look
 - Use ironing to get a nice clean look on top of the pushbutton baseplate and cover
-- No rafts/brim etc. reguired for any model.
+- No rafts/brim etc. required for any model.
 
 ### Print time and material
 
@@ -101,22 +101,35 @@ The STL files are already turned into print orientation: load them as they are (
 
 | Name              | Spec                          | Required | Notes |
 | ----------------- | ----------------------------- | -------- | ------|
-| countersunk screw | M3 5mm, e.g. DIN EN ISO 4762  | 4        | To attach ESP to back of housing |
-| countersunk screw | M3 5mm, e.g. DIN EN ISO 4762  | 4        | To attach display to back of housing |
-| cylinder head screw | M3 10mm | 4        | To fix back and front of housing |
+| cylinder head screw | M3×5 mm, e.g. DIN EN ISO 4762 | 4        | To attach ESP to back of housing |
+| cylinder head screw | M3×5 mm, e.g. DIN EN ISO 4762 | 4        | To attach display to the front of the housing |
+| cylinder head screw | M3×10 mm | 4        | To fix back and front of housing |
 | semi-transparent acrylic board | max 2mm, 95-100mm * 40-50mm | 1        | Optional, for cleaner look |
 
 
 
 
+The screws cut their own thread into the plastic; there are no countersinks.
+
+**Check your boards before printing** (dimensions in the model):
+
+| Board | Size | Mounting holes (centre to centre) |
+| ----- | ---- | --------------------------------- |
+| ESP32 dev module | 53 × 29 mm | 47.5 × 23 mm, 3 mm |
+| 2004 LCD module | 98 × 60 mm | 94 × 55 mm |
+
+ESP32 boards differ in size and hole spacing.
+
 ### Assembly
 
-- The ESP is screwed to the back of the housing.
-- The acrylic plate is glued to the front (optional)
-- The LCD is then fixed via screws to the front
-- When using the pushbuttons, click the pushbutton PCB into the baseplate and snap-in the pushbutton top cover. Then slide it into the lower part of the housing  
-- Finally the lower and the upper part of the housing are assembled and tightened via the screws.
-- Consider using some hot glue to make sure everything stays in place
+Wire and flash the electronics first (see [Electronics](#electronics) and [Software](#software)) and test them on the table.
+
+1. Screw the ESP32 into the back (lower part) with 4 × M3×5, USB port towards the opening.
+2. Optional: glue the acrylic plate into the front.
+3. Screw the LCD into the front (upper part) with 4 × M3×5.
+4. Only with push buttons: click the button PCB into `Pushbutton_base`, snap `Pushbutton_cover` on top and slide the unit into the lower part.
+5. Close the housing and tighten it from the back with 4 × M3×10. Tighten gently, the threads are cut into plastic.
+6. Secure loose wires with a little hot glue.
 
 
 
@@ -148,6 +161,24 @@ Total cost about 10-15 USD!
 
 <img src="./schematics/breadboard.png" alt="schematics"/>
 
+> [!WARNING]
+> Both drawings run the ground wire to the pin labelled **CMD**. CMD belongs to the flash memory of the ESP32: connect ground to a **GND** pin instead.
+
+### Wiring
+
+As configured in `src/lcd_text_clock_config.hpp`:
+
+| ESP32 | Connects to |
+| ----- | ----------- |
+| GPIO 21 | SDA of the I2C module |
+| GPIO 22 | SCL of the I2C module |
+| 5V | VCC of the I2C module |
+| GND | GND of the I2C module and of the buttons |
+| GPIO 32 | LED anode pin of the I2C module (jumper removed), for dimming |
+| GPIO 36 (VP), 39 (VN), 34, 35 | buttons 1 to 4 (optional) |
+
+The I2C address is `0x27`. Time zone, NTP server and features such as buttons or backlight dimming are set in the same file.
+
 
 ## Software
 
@@ -164,6 +195,7 @@ Total cost about 10-15 USD!
 1. Clone the repository:
    ```sh
    git clone https://github.com/smengerl/LCD_Text_Clock.git
+   ```
 2. Open the project in PlatformIO.
 3. Wait for PIO to configure and download the required libraries
 4. Compile and upload the project to your ESP32 microcontroller.
@@ -207,7 +239,7 @@ This project is licensed under the Creative Commons Attribution-ShareAlike 4.0 I
 
 ## Authors
 
-- Simon Gerlach <https://github.com/Smenger>
+- Simon Gerlach <https://github.com/Smengerl>
 
 ---
 
