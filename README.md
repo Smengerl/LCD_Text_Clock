@@ -104,7 +104,7 @@ The STL files are already turned into print orientation: load them as they are (
 | cylinder head screw | M3×5 mm, e.g. DIN EN ISO 4762 | 4        | To attach ESP to back of housing |
 | cylinder head screw | M3×8 mm, e.g. DIN EN ISO 4762 | 4        | To attach display to front of housing. Without the acrylic plate: M3×5 mm |
 | cylinder head screw | M3×10 mm, e.g. DIN EN ISO 4762 | 4        | To fix back and front of housing |
-| acrylic plate, tinted black | 100 × 49 × 2 mm | 1        | Optional, for cleaner look. Goes in front of the display |
+| acrylic plate, tinted black | 100 × 49 × 2 mm | 1        | Optional, for cleaner look. Goes in front of the display. Cutting template: [PDF 1:1](./print/acrylic/acrylic_plate.pdf), [DXF](./print/acrylic/acrylic_plate.dxf), [SVG](./print/acrylic/acrylic_plate.svg) |
 
 
 
@@ -136,7 +136,8 @@ The STL files are already turned into print orientation: load them as they are (
 | 5 USD      | 1        | ESP32 development board, 30 pins, with ESP32-WROOM-32 module | <a href="https://de.aliexpress.com/item/1005006474308440.html">AliExpress</a> | "ESP32 DevKit V1" form factor: about 52 × 28 mm, four mounting holes for M3 at about 47.5 × 23 mm, USB-C, USB chip CH340C. The 38 pin boards (ESP32-DevKitC) do not fit, they have no mounting holes |
 | 5 USD      | 1        | 2004A character LCD module (20 × 4 characters, HD44780 compatible) | <a href="https://de.aliexpress.com/item/1005006656450425.html">AliExpress</a> | Board 98 × 60 mm, mounting holes for M3 at 93 × 55 mm, frame 97 × 39.5 mm. Consider "negative" LCD (colored fonts on black background), as this gives a clean look, esp. when placing under an acrylic plate |
 | 1-2 USD    | 1        | PCF8574 I2C module for LCD (16 pins) | <a href="https://de.aliexpress.com/item/1005006686091415.html">AliExpress</a> | About 42 × 19 mm, soldered to the back of the LCD. The contrast is set through the round hole in the back of the housing. You might want to pick one that has a jumper to enable/disable backlight as we can "misuse" this to dim the backlight via GPIO |
-| 1-2 USD    | Optional | 4 button module            | <a href="https://de.aliexpress.com/item/1005007272677522.html">AliExpress</a> | Optional | Unsolder SMD LED |
+| 1-2 USD    | 1 (optional) | 4 button module        | <a href="https://de.aliexpress.com/item/1005007272677522.html">AliExpress</a> | Only for the version with push buttons. The housing is made for a board of 56 × 16 mm with buttons 12.5 mm apart. Unsolder SMD LED |
+| < 1 USD    | 5 (10 with buttons) | Jumper wires    |           | 4 for the I2C module, 1 for the backlight, 5 for the button module |
 
 Total cost about 10-15 USD!
 

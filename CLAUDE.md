@@ -21,6 +21,9 @@ Expected result: 6 STL files, 6 part pictures, `print/zsb/full.png`, `without_pr
 The same export in the dialog: **Export all parts to print**, chapter *Pictures*: width 1024, height 768,
 visualization *Shaded, hidden edges*, *Transparent background* on.
 
+The cutting template in `print/acrylic` is not part of the export. It shows the component `_Acrylic` (100 x 49 x 2 mm): if the plate
+changes in Fusion, update PDF, DXF and SVG and the size in `README.md`.
+
 ### Settings kept in the Fusion design
 
 Check them if the result differs (`fusion_export.py --doc LCD parts`):
