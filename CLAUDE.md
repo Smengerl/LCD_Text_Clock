@@ -78,8 +78,8 @@ converted to GIF.
 
 5. Check the GIF: 800 x 600, 13 s, about 3.4 MB. It starts with a close-up of the push buttons, then shows the inside of
    the lower part, then the acrylic plate and the display.
-6. Close the design without saving and open it again. Otherwise Fusion stays in the animation and the AutoExporter fails with
-   `'NoneType' object has no attribute 'bRepBodies'`.
+6. Close the design without saving and open it again. Otherwise Fusion can stay in the animation and the AutoExporter
+   stops with `Switch to the workspace "Design" and export again`.
 
 ## Fusion archive
 
