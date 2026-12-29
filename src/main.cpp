@@ -314,10 +314,11 @@ void setupLCD() {
 
 #ifdef HAS_BUTTONS
   void setupButtons() {
-    pinMode(PIN_BUTTON_1, INPUT_PULLDOWN);
-    pinMode(PIN_BUTTON_2, INPUT_PULLDOWN);
-    pinMode(PIN_BUTTON_3, INPUT_PULLDOWN);
-    pinMode(PIN_BUTTON_4, INPUT_PULLDOWN);
+    // GPIO 34 to 39 have no internal pull resistors: the button module brings the pull-ups
+    pinMode(PIN_BUTTON_1, INPUT);
+    pinMode(PIN_BUTTON_2, INPUT);
+    pinMode(PIN_BUTTON_3, INPUT);
+    pinMode(PIN_BUTTON_4, INPUT);
   }
 #endif
 

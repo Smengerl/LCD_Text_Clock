@@ -100,7 +100,7 @@ Times and weights are estimates from Bambu Studio, not measured prints (Bambu La
 | 2004A character LCD module (20 × 4 characters, HD44780 compatible) | 1 | 5 USD | [AliExpress](https://de.aliexpress.com/item/1005006656450425.html) | Board 98 × 60 mm, mounting holes for M3 at 93 × 55 mm, frame 97 × 39.5 mm. A "negative" LCD (colored characters on black) looks best, especially behind the acrylic plate |
 | PCF8574 I2C module for LCD (16 pins) | 1 | 1-2 USD | [AliExpress](https://de.aliexpress.com/item/1005006686091415.html) | About 42 × 19 mm, soldered to the back of the LCD. Pick one with a backlight jumper: its pin is used to dim the backlight via GPIO |
 | 4 button module | 1 (optional) | 1-2 USD | [AliExpress](https://de.aliexpress.com/item/1005007272677522.html) | The housing is made for a board of 56 × 16 mm with buttons 12.5 mm apart. Unsolder its SMD LED |
-| Jumper wires | 5 (10 with buttons) | < 1 USD |  | 4 for the I2C module, 1 for the backlight, 5 for the button module |
+| Jumper wires | 5 (11 with buttons) | < 1 USD |  | 4 for the I2C module, 1 for the backlight, 6 for the button module |
 
 Total cost: about 10-15 USD.
 
@@ -115,9 +115,10 @@ Go by the labels on your boards, the order of the pins can differ, especially on
 | VIN (5 V) | VCC of the I2C module |
 | GND | GND of the I2C module and of the button module |
 | D32 (GPIO 32) | LED anode pin of the I2C module (jumper removed), for dimming |
+| 3V3 | V of the button module (optional) |
 | VP, VN, D34, D35 (GPIO 36, 39, 34, 35) | buttons 1 to 4 (optional) |
 
-The buttons switch to ground. GPIO 34 to 39 have no internal pull-up resistors: if a button triggers by itself, add 10 kΩ from its GPIO to 3V3.
+The buttons switch to ground. GPIO 34 to 39 have no internal pull-up resistors, the button module brings them: connect its V pin to 3V3, not to 5 V (the ESP32 inputs are not 5 V tolerant).
 
 ![Schematics](./schematics/schematics.png)
 
