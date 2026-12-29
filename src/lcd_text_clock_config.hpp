@@ -80,6 +80,12 @@
 // ***********************************************************
 
 #ifdef HAS_BACKLIGHT
+  /**
+   * Drive strength of PIN_LCD_BACKLIGHT: GPIO_DRIVE_CAP_0 (about 5 mA) to GPIO_DRIVE_CAP_3 (about 40 mA).
+   * The default of the ESP32 is GPIO_DRIVE_CAP_2 (about 20 mA). This lowers the current, it does not limit it exactly.
+   */
+  #define BACKLIGHT_DRIVE_STRENGTH GPIO_DRIVE_CAP_1
+
   /** 
    * Time in s to keep the display backlight on after user input 
    * Do not define if no dynamic backlight control is needed

@@ -9,7 +9,7 @@
 | `print/fusion_export.f3z` | Fusion design `LCD`, [archive](#fusion-archive) |
 | `print/acrylic` | made by hand from the size of the component `_Acrylic`, see below |
 | `print/photos` | photos |
-| `schematics` | Fritzing, pictures corrected by hand ([issue 12](https://github.com/Smengerl/LCD_Text_Clock/issues/12)) |
+| `schematics/schematic.svg` | `python3 schematics/schematic.py`, change the wiring in the script, never the SVG |
 
 After a change of the design, renew all files that come from it.
 
@@ -46,7 +46,7 @@ Check them if the result differs (`fusion_export.py --doc LCD parts`):
 - `_Display`, `_ESP`, `_Acrylic` and `_Button PCB` are excluded from print (`exclude`). A leading `_` alone does not exclude a part.
 - `Upper_part`, `Lower_part`, `_Display`, `_ESP`, `_Acrylic` and all screws are visible, all other parts hidden. `full.png` shows
   the visible ones from the current view: set an isometric view (camera towards +x, -y, +z, z up) and zoom to fit.
-  **Version 82 is saved with other visibility** (`Upper_part` hidden, push button parts shown): change it before the export.
+  The export changes the view: close the design without saving afterwards.
 - Named views, one rendering each (`fusion_export.py --doc LCD views`): `front` and `back` show the version with push
   buttons, `iso` the version without. Screws are hidden in the renderings.
 - The printed parts have the material `PETG` (1.27 g/cm3) with their own appearance.
@@ -66,7 +66,8 @@ Check them if the result differs (`fusion_export.py --doc LCD parts`):
 `print/assembly.gif` is the storyboard `Drehbuch1` of the design (workspace *Animation*, 13 s), published as a video and
 converted to GIF.
 
-1. Open `LCD` and switch to the workspace *Animation*.
+1. Open `LCD`. The video takes the visibility of the design, which hides the push button parts for the export: show
+   `Pushbutton_base`, `Pushbutton_cover` and `_Button PCB`, do not save this. Then switch to the workspace *Animation*.
 2. Switch view recording **on** (*View*). When it is off, the video ignores the camera moves of the storyboard. While it
    is on, do not zoom, pan or orbit: each move is recorded as a new camera action.
 3. *Publish > Publish Video*: all storyboards, 800 x 600. Save as MP4 on the computer, outside this repository.
@@ -76,7 +77,7 @@ converted to GIF.
    ffmpeg -y -i LCD.mp4 -vf "fps=12.5,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 print/assembly.gif
    ```
 
-5. Check the GIF: 800 x 600, 13 s, about 3.4 MB. It starts with a close-up of the push buttons, then shows the inside of
+5. Check the GIF: 800 x 600, 13 s, about 3.6 MB. It starts with a close-up of the push button base and the buttons, then shows the inside of
    the lower part, then the acrylic plate and the display.
 6. Close the design without saving and open it again. Otherwise Fusion can stay in the animation and the AutoExporter
    stops with `Switch to the workspace "Design" and export again`.

@@ -10,8 +10,8 @@
 #include <WiFiManager.h>
 #include <WiFi.h>
 #include "ESPDateTime.h"
-#include "config.h"
 #include "esp_bt.h"
+#include "driver/gpio.h"
 
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
@@ -300,6 +300,8 @@ void setupLCD() {
     // enable LCD backlight
   pinMode(PIN_LCD_BACKLIGHT, OUTPUT);
   #ifdef HAS_BACKLIGHT
+    // The GPIO may feed the backlight LED directly: weaken the output driver, see the README
+    gpio_set_drive_capability((gpio_num_t)PIN_LCD_BACKLIGHT, BACKLIGHT_DRIVE_STRENGTH);
     setBacklightEnabled(true);
   #endif
 
@@ -314,10 +316,11 @@ void setupLCD() {
 
 #ifdef HAS_BUTTONS
   void setupButtons() {
-    pinMode(PIN_BUTTON_1, INPUT_PULLDOWN);
-    pinMode(PIN_BUTTON_2, INPUT_PULLDOWN);
-    pinMode(PIN_BUTTON_3, INPUT_PULLDOWN);
-    pinMode(PIN_BUTTON_4, INPUT_PULLDOWN);
+    // GPIO 34 to 39 have no internal pull resistors: the button module brings the pull-ups
+    pinMode(PIN_BUTTON_1, INPUT);
+    pinMode(PIN_BUTTON_2, INPUT);
+    pinMode(PIN_BUTTON_3, INPUT);
+    pinMode(PIN_BUTTON_4, INPUT);
   }
 #endif
 

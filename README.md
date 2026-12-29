@@ -98,9 +98,9 @@ Times and weights are estimates from Bambu Studio, not measured prints (Bambu La
 | ---- | --- | ---------- | ------- | ----- |
 | ESP32 development board, 30 pins, with ESP32-WROOM-32 module | 1 | 5 USD | [AliExpress](https://de.aliexpress.com/item/1005006474308440.html) | "ESP32 DevKit V1" form factor: about 52 × 28 mm, four mounting holes for M3 at about 47.5 × 23 mm, USB-C, USB chip CH340C. The 38 pin boards (ESP32-DevKitC) do not fit, they have no mounting holes |
 | 2004A character LCD module (20 × 4 characters, HD44780 compatible) | 1 | 5 USD | [AliExpress](https://de.aliexpress.com/item/1005006656450425.html) | Board 98 × 60 mm, mounting holes for M3 at 93 × 55 mm, frame 97 × 39.5 mm. A "negative" LCD (colored characters on black) looks best, especially behind the acrylic plate |
-| PCF8574 I2C module for LCD (16 pins) | 1 | 1-2 USD | [AliExpress](https://de.aliexpress.com/item/1005006686091415.html) | About 42 × 19 mm, soldered to the back of the LCD. Pick one with a backlight jumper: its pin is used to dim the backlight via GPIO |
-| 4 button module | 1 (optional) | 1-2 USD | [AliExpress](https://de.aliexpress.com/item/1005007272677522.html) | The housing is made for a board of 56 × 16 mm with buttons 12.5 mm apart. Unsolder its SMD LED |
-| Jumper wires | 5 (10 with buttons) | < 1 USD |  | 4 for the I2C module, 1 for the backlight, 5 for the button module |
+| PCF8574 I2C module for LCD (16 pins) | 1 | 1-2 USD | [AliExpress](https://de.aliexpress.com/item/1005006686091415.html) | About 42 × 19 mm, soldered to the back of the LCD. Pick one with a backlight jumper, see [Backlight](#backlight-two-variants) |
+| 4 button module | 1 (optional) | 1-2 USD | [AliExpress](https://de.aliexpress.com/item/1005007272677522.html) | **Has integrated pull-up resistors** (pins V, G, 1 to 4). The housing is made for a board of 56 × 16 mm with buttons 12.5 mm apart. Unsolder its SMD LED |
+| Jumper wires | 5 (11 with buttons) | < 1 USD |  | 4 for the I2C module, 1 for the backlight (variant B only), 6 for the button module |
 
 Total cost: about 10-15 USD.
 
@@ -114,16 +114,30 @@ Go by the labels on your boards, the order of the pins can differ, especially on
 | D22 (GPIO 22) | SCL of the I2C module |
 | VIN (5 V) | VCC of the I2C module |
 | GND | GND of the I2C module and of the button module |
-| D32 (GPIO 32) | LED anode pin of the I2C module (jumper removed), for dimming |
+| D32 (GPIO 32) | LED anode pin of the I2C module (backlight variant B only, jumper removed) |
+| 3V3 | V of the button module (optional) |
 | VP, VN, D34, D35 (GPIO 36, 39, 34, 35) | buttons 1 to 4 (optional) |
 
-The buttons switch to ground. GPIO 34 to 39 have no internal pull-up resistors: if a button triggers by itself, add 10 kΩ from its GPIO to 3V3.
+### Schematic
 
-![Schematics](./schematics/schematics.png)
+![Schematic: button module, ESP32, I2C module and display, with both backlight variants](./schematics/schematic.svg)
 
-![Breadboard view](./schematics/breadboard.png)
+### Push buttons: integrated pull-ups
 
-Both drawings as a Fritzing project: [schematics.fzz](./schematics/schematics.fzz)
+The 4 button module has a pull-up resistor for each button on its board, so no external resistors are needed. **They only work if the V pin of the module is connected to 3V3.** Do not use 5 V, the ESP32 inputs are not 5 V tolerant. GPIO 34 to 39 have no internal pull-up resistors, so without V the buttons trigger at random. The buttons switch to ground.
+
+### Backlight: two variants
+
+| | A: through the I2C module | B: directly from GPIO 32 |
+| --- | --- | --- |
+| Jumper on the I2C module | stays on | removed |
+| Wiring | D32 stays open | D32 to the upper jumper pin (LED anode) |
+| Firmware | remove `HAS_BACKLIGHT` | default |
+| Function | always on | switches off after 10 s, fades in and out |
+| LED current | switched by the transistor of the module, from 5 V | comes out of the GPIO |
+
+> [!WARNING]
+> **Risk of variant B:** the backlight current flows directly through a GPIO of the ESP32 (at most 40 mA). The current of the recommended display has not been measured. The firmware lowers the drive strength of GPIO 32 (`BACKLIGHT_DRIVE_STRENGTH`, default about 10 mA according to the ESP32 datasheet instead of about 20 mA). This reduces the current, but it is **not a guaranteed current limit**, and dimming with PWM does not lower the peak current. To be safe, measure the current, or use variant A. If the display is too dark in variant B, a higher drive strength means more current.
 
 ## Software
 
@@ -137,7 +151,8 @@ You need [PlatformIO](https://platformio.org/). It downloads the required librar
 
 2. Open the project in PlatformIO.
 3. Check the settings in [src/lcd_text_clock_config.hpp](./src/lcd_text_clock_config.hpp):
-   - `HAS_BUTTONS`, `HAS_BACKLIGHT`: remove the line if you do not use the push buttons or the backlight control. Without backlight control leave the jumper on the I2C module
+   - `HAS_BUTTONS`, `HAS_BACKLIGHT`: remove the line if you do not use the push buttons or the backlight control (see [Backlight](#backlight-two-variants))
+   - `BACKLIGHT_DRIVE_STRENGTH`: drive strength of GPIO 32 in backlight variant B
    - `TIMEZONE`, `NTP_SERVER`: the default is Central European Time and `pool.ntp.org`
    - `I2C_ADDRESS_LCD`: the default is `0x27`
    - `LCD_CHAR_PER_LINE`, `LCD_LINES`: size of the display, the default is 20 × 4
@@ -163,7 +178,7 @@ Tighten all screws gently, they cut their thread into the plastic.
 1. Power on the ESP32.
 2. On first use only: connect to the WiFi access point of the ESP32 and enter the name and password of your WiFi on the configuration page.
 3. Wait until the time is synchronized. The clock then shows the current time.
-4. With push buttons: button 1 shows the next page, button 4 the previous one. Any button switches the backlight on.
+4. With push buttons: button 1 shows the next page, button 4 the previous one. Any button switches the backlight on (backlight variant B).
 
 If the display lights up but shows no text, set the contrast with a small screwdriver through the round hole in the back of the housing.
 
