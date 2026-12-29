@@ -9,7 +9,6 @@
 #include <WiFiManager.h>
 #include <WiFi.h>
 #include "ESPDateTime.h"
-#include "config.h"
 #include "esp_bt.h"
 
 #include <freertos/FreeRTOS.h>

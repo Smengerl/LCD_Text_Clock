@@ -106,7 +106,8 @@ void printToLcd(char *s) {
 
 #ifdef HAS_BACKLIGHT
 
-  bool backlightEnabled;
+  bool backlightEnabled;  // Target state: set as soon as a change is requested, also while it is still fading
+  SemaphoreHandle_t backlightMutex = NULL;  // One fade at a time, created in setupLCD()
 
   bool isBacklightEnabled() {
     return backlightEnabled;
@@ -122,12 +123,7 @@ void printToLcd(char *s) {
     backlightEnabled = value;
   }
 
-  void setBacklightEnabled(bool value, uint16_t duration) {
-    if (backlightEnabled == value) return;
-
-    // "Forecast" final value
-    backlightEnabled = value;
-
+  void fadeBacklight(bool value, uint16_t duration) {
     if (duration > 0) {
       if (value) {
         // Dimmen zum Einschalten
@@ -149,37 +145,27 @@ void printToLcd(char *s) {
     }
     // Known limitation: once analogWrite() has been used, digitalWrite() does not take over the pin again. The last PWM
     // value of the fade stays: nearly full after fading in, 1/255 (a faint glow) after fading out.
-    // Finally use regular "digital" write to ensure the backlight is fully on/off
-    setBacklightEnabled(value);
+    // Finally use regular "digital" write to ensure the backlight is fully on/off.
+    // Does not touch backlightEnabled: a newer request may already be waiting.
+    digitalWrite(PIN_LCD_BACKLIGHT, value);
   }
 
 
-
-  SemaphoreHandle_t backlightSemaphore = NULL;
 
   /**
    * Helper function to be used in separate task to run asynchronously
    */
   void fadeBacklightTask(void *pvParameters) {
-    if (backlightSemaphore == NULL) {
-      backlightSemaphore = xSemaphoreCreateBinary();
-    } else {
-      if (!xSemaphoreTake(backlightSemaphore, pdMS_TO_TICKS(
-        _max(BACKLIGHT_DIMMING_DURATION_ON, BACKLIGHT_DIMMING_DURATION_OFF)))) {
-
-        log_e("Timeout taking semaphore for backlight fading!");
-        vTaskDelete(NULL); 
-      }
-    }
+    xSemaphoreTake(backlightMutex, portMAX_DELAY);
 
     // The parameter provided when the task was created determines if this is to fade the backlight in or out
     if ((bool) pvParameters ) {
-      setBacklightEnabled(true, BACKLIGHT_DIMMING_DURATION_ON);
+      fadeBacklight(true, BACKLIGHT_DIMMING_DURATION_ON);
     } else {
-      setBacklightEnabled(false, BACKLIGHT_DIMMING_DURATION_OFF);
+      fadeBacklight(false, BACKLIGHT_DIMMING_DURATION_OFF);
     }
-    
-    xSemaphoreGive(backlightSemaphore);
+
+    xSemaphoreGive(backlightMutex);
     vTaskDelete(NULL); // Delete this task when done
   }
 
@@ -304,6 +290,7 @@ void setupLCD() {
   #ifdef HAS_BACKLIGHT
     // The GPIO may feed the backlight LED directly: weaken the output driver, see the README
     gpio_set_drive_capability((gpio_num_t)PIN_LCD_BACKLIGHT, BACKLIGHT_DRIVE_STRENGTH);
+    backlightMutex = xSemaphoreCreateMutex();
     setBacklightEnabled(true);
   #endif
 
@@ -556,6 +543,7 @@ void loop() {
           if (!isBacklightEnabled()) {
             log_i("Turning Backlight on...");
             #ifdef BACKLIGHT_DIMMING_DURATION_ON
+              backlightEnabled = true;  // before the task runs, so that only one is started
               xTaskCreate(
                 fadeBacklightTask, // Task function
                 "fadeInBacklight", // Name of the task
@@ -573,6 +561,7 @@ void loop() {
           if (isBacklightEnabled()) {
             log_i("Turning Backlight off...");
             #ifdef BACKLIGHT_DIMMING_DURATION_OFF
+              backlightEnabled = false;  // before the task runs, so that only one is started
               xTaskCreate(
                 fadeBacklightTask,  // Task function
                 "fadeOutBacklight", // Name of the task
@@ -655,7 +644,7 @@ void loop() {
 
 
   unsigned long render_duration = (micros()-t0) / 1000;
-  log_d("Rendering cycle took %dms (%d FPS)", render_duration, 1000/render_duration);
+  log_d("Rendering cycle took %dms (%d FPS)", render_duration, 1000 / _max(render_duration, 1UL));
 
   // If animation not yet ended, then wait for remaining time of frame duration, else just go on as fast as possible
   if (!animation.isEnded()) {

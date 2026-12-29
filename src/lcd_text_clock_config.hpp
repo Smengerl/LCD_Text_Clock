@@ -7,7 +7,7 @@
 // FEATURES
 // ***********************************************************
 
-// Pushbuttons supported
+// Pushbuttons supported. Remove without a button module: the inputs would float
 #define HAS_BUTTONS
 
 // Smart background light

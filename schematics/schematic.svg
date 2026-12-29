@@ -108,32 +108,32 @@
 <polyline points="360,500 140,500" fill="none" stroke="#222" stroke-width="2.5"/>
 <polyline points="272,230 272,340" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
 <circle cx="272" cy="340" r="3.5" fill="#222"/>
-<circle cx="242" cy="340" r="3.5" fill="#222"/>
-<polyline points="242,340 266,327" fill="none" stroke="#222" stroke-width="2.5"/>
-<polyline points="242,340 140,340" fill="none" stroke="#222" stroke-width="2.5"/>
+<circle cx="252" cy="340" r="3.5" fill="#222"/>
+<polyline points="252,340 268,329" fill="none" stroke="#222" stroke-width="2.5"/>
+<polyline points="252,340 140,340" fill="none" stroke="#222" stroke-width="2.5"/>
 <circle cx="140" cy="340" r="4" fill="#222"/>
-<text x="257" y="326" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">S1</text>
+<text x="258" y="326" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">S1</text>
 <polyline points="244,260 244,380" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
 <circle cx="244" cy="380" r="3.5" fill="#222"/>
-<circle cx="214" cy="380" r="3.5" fill="#222"/>
-<polyline points="214,380 238,367" fill="none" stroke="#222" stroke-width="2.5"/>
-<polyline points="214,380 140,380" fill="none" stroke="#222" stroke-width="2.5"/>
+<circle cx="224" cy="380" r="3.5" fill="#222"/>
+<polyline points="224,380 240,369" fill="none" stroke="#222" stroke-width="2.5"/>
+<polyline points="224,380 140,380" fill="none" stroke="#222" stroke-width="2.5"/>
 <circle cx="140" cy="380" r="4" fill="#222"/>
-<text x="229" y="366" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">S2</text>
+<text x="230" y="366" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">S2</text>
 <polyline points="216,290 216,420" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
 <circle cx="216" cy="420" r="3.5" fill="#222"/>
-<circle cx="186" cy="420" r="3.5" fill="#222"/>
-<polyline points="186,420 210,407" fill="none" stroke="#222" stroke-width="2.5"/>
-<polyline points="186,420 140,420" fill="none" stroke="#222" stroke-width="2.5"/>
+<circle cx="196" cy="420" r="3.5" fill="#222"/>
+<polyline points="196,420 212,409" fill="none" stroke="#222" stroke-width="2.5"/>
+<polyline points="196,420 140,420" fill="none" stroke="#222" stroke-width="2.5"/>
 <circle cx="140" cy="420" r="4" fill="#222"/>
-<text x="201" y="406" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">S3</text>
+<text x="202" y="406" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">S3</text>
 <polyline points="188,320 188,460" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
 <circle cx="188" cy="460" r="3.5" fill="#222"/>
-<circle cx="158" cy="460" r="3.5" fill="#222"/>
-<polyline points="158,460 182,447" fill="none" stroke="#222" stroke-width="2.5"/>
-<polyline points="158,460 140,460" fill="none" stroke="#222" stroke-width="2.5"/>
+<circle cx="168" cy="460" r="3.5" fill="#222"/>
+<polyline points="168,460 184,449" fill="none" stroke="#222" stroke-width="2.5"/>
+<polyline points="168,460 140,460" fill="none" stroke="#222" stroke-width="2.5"/>
 <circle cx="140" cy="460" r="4" fill="#222"/>
-<text x="173" y="446" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">S4</text>
+<text x="174" y="446" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">S4</text>
 <polyline points="140,340 140,500" fill="none" stroke="#222" stroke-width="2.5"/>
 <rect x="66" y="585" width="270" height="72" rx="4" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="6 4"/>
 <polyline points="92,550 92,600 114,600" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="6 4"/>
@@ -231,7 +231,7 @@
 <text x="832" y="874" font-size="12" text-anchor="start" fill="#b08900" font-weight="bold">D32</text>
 <text x="780" y="938" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">jumper off</text>
 <text x="890" y="862" font-size="14" text-anchor="start" fill="#222" font-weight="normal">D32 feeds the LED anode (upper pin), dimming with PWM.</text>
-<text x="890" y="886" font-size="14" text-anchor="start" fill="#222" font-weight="normal">Switches off after 10 s, fades in and out.</text>
+<text x="890" y="886" font-size="14" text-anchor="start" fill="#222" font-weight="normal">With push buttons: switches off after 10 s, fades in and out.</text>
 <text x="890" y="910" font-size="14" text-anchor="start" fill="#222" font-weight="normal">The GPIO carries the LED current. The firmware lowers the</text>
 <text x="890" y="934" font-size="14" text-anchor="start" fill="#222" font-weight="normal">drive strength, but that is no guaranteed current limit.</text>
 </svg>
