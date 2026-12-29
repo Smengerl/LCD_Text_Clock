@@ -88,6 +88,7 @@
 
   /** 
    * Time in s to keep the display backlight on after user input 
+   * Only with HAS_BUTTONS: without buttons the backlight stays on
    * Do not define if no dynamic backlight control is needed
    */
   #define BACKLIGHT_ON_TIME 10

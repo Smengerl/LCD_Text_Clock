@@ -147,6 +147,8 @@ void printToLcd(char *s) {
         }
       }
     }
+    // Known limitation: once analogWrite() has been used, digitalWrite() does not take over the pin again. The last PWM
+    // value of the fade stays: nearly full after fading in, 1/255 (a faint glow) after fading out.
     // Finally use regular "digital" write to ensure the backlight is fully on/off
     setBacklightEnabled(value);
   }
@@ -490,12 +492,6 @@ void loop() {
 
   time_t now = DateTime.now();
   struct tm *tm = localtime(&now);
-
-  // Adjust for daylight saving time if necessary
-  if (tm->tm_isdst > 0) {
-    tm->tm_hour += 1;
-    mktime(tm); // Normalize the time structure
-  }
 
 
   #ifdef HAS_BUTTONS
