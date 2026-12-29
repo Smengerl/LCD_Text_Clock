@@ -9,7 +9,7 @@
 | `print/fusion_export.f3z` | Fusion design `LCD`, [archive](#fusion-archive) |
 | `print/acrylic` | made by hand from the size of the component `_Acrylic`, see below |
 | `print/photos` | photos |
-| `schematics` | Fritzing, pictures corrected by hand ([issue 12](https://github.com/Smengerl/LCD_Text_Clock/issues/12)) |
+| `schematics/schematic.svg` | `python3 schematics/schematic.py`, change the wiring in the script, never the SVG |
 
 After a change of the design, renew all files that come from it.
 

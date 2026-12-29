@@ -11,6 +11,7 @@
 #include <WiFi.h>
 #include "ESPDateTime.h"
 #include "esp_bt.h"
+#include "driver/gpio.h"
 
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
@@ -299,6 +300,8 @@ void setupLCD() {
     // enable LCD backlight
   pinMode(PIN_LCD_BACKLIGHT, OUTPUT);
   #ifdef HAS_BACKLIGHT
+    // The GPIO may feed the backlight LED directly: weaken the output driver, see the README
+    gpio_set_drive_capability((gpio_num_t)PIN_LCD_BACKLIGHT, BACKLIGHT_DRIVE_STRENGTH);
     setBacklightEnabled(true);
   #endif
 
