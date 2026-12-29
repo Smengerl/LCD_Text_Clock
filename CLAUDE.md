@@ -66,7 +66,8 @@ Check them if the result differs (`fusion_export.py --doc LCD parts`):
 `print/assembly.gif` is the storyboard `Drehbuch1` of the design (workspace *Animation*, 13 s), published as a video and
 converted to GIF.
 
-1. Open `LCD` and switch to the workspace *Animation*.
+1. Open `LCD`. The video takes the visibility of the design, which hides the push button parts for the export: show
+   `Pushbutton_base`, `Pushbutton_cover` and `_Button PCB`, do not save this. Then switch to the workspace *Animation*.
 2. Switch view recording **on** (*View*). When it is off, the video ignores the camera moves of the storyboard. While it
    is on, do not zoom, pan or orbit: each move is recorded as a new camera action.
 3. *Publish > Publish Video*: all storyboards, 800 x 600. Save as MP4 on the computer, outside this repository.
@@ -76,7 +77,7 @@ converted to GIF.
    ffmpeg -y -i LCD.mp4 -vf "fps=12.5,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 print/assembly.gif
    ```
 
-5. Check the GIF: 800 x 600, 13 s, about 3.4 MB. It starts with a close-up of the push buttons, then shows the inside of
+5. Check the GIF: 800 x 600, 13 s, about 3.6 MB. It starts with a close-up of the push button base and the buttons, then shows the inside of
    the lower part, then the acrylic plate and the display.
 6. Close the design without saving and open it again. Otherwise Fusion can stay in the animation and the AutoExporter
    stops with `Switch to the workspace "Design" and export again`.
