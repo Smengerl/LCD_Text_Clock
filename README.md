@@ -10,7 +10,7 @@ A clock that shows the time as text on a character LCD, built with an ESP32 and 
 - Sets the time automatically via NTP
 - Animated transitions between texts
 - Optional: four push buttons to flip through pages with different information
-- Optional: backlight that dims and switches off automatically
+- Optional: with push buttons, the backlight dims and switches off automatically
 - Firmware for 16 × 2, 40 × 2 and 20 × 4 character displays; the housing is made for 20 × 4
 
 The project is meant as an example of how to present text nicely on an LCD. It is easy to extend and adapt to your own use case.
@@ -133,7 +133,7 @@ The 4 button module has a pull-up resistor for each button on its board, so no e
 | Jumper on the I2C module | stays on | removed |
 | Wiring | D32 stays open | D32 to the upper jumper pin (LED anode) |
 | Firmware | remove `HAS_BACKLIGHT` | default |
-| Function | always on | switches off after 10 s, fades in and out |
+| Function | always on | with push buttons: switches off after 10 s, fades in and out. Without: always on |
 | LED current | switched by the transistor of the module, from 5 V | comes out of the GPIO |
 
 > [!WARNING]
@@ -164,7 +164,7 @@ Wire and flash the electronics first and test them on the table.
 
 1. Only with push buttons: click the button module into `Pushbutton_base`, snap `Pushbutton_cover` on top and slide the unit into the lower part.
 2. Screw the ESP32 into the lower part with 4 × M3×5, USB port towards the opening.
-3. Optional: remove the protective film from the acrylic plate and glue the plate into the pocket of the upper part, from the inside.
+3. Optional: remove the protective film from the acrylic plate and glue the plate into the pocket of the upper part, from the inside. A few dots of hot glue are enough.
 4. Screw the display into the upper part with 4 × M3×8 (without the acrylic plate: M3×5).
 5. Secure loose wires with a little hot glue.
 6. Put both halves together and screw them from the back with 4 × M3×10.
