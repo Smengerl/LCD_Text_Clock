@@ -46,7 +46,7 @@ Check them if the result differs (`fusion_export.py --doc LCD parts`):
 - `_Display`, `_ESP`, `_Acrylic` and `_Button PCB` are excluded from print (`exclude`). A leading `_` alone does not exclude a part.
 - `Upper_part`, `Lower_part`, `_Display`, `_ESP`, `_Acrylic` and all screws are visible, all other parts hidden. `full.png` shows
   the visible ones from the current view: set an isometric view (camera towards +x, -y, +z, z up) and zoom to fit.
-  **Version 82 is saved with other visibility** (`Upper_part` hidden, push button parts shown): change it before the export.
+  The export changes the view: close the design without saving afterwards.
 - Named views, one rendering each (`fusion_export.py --doc LCD views`): `front` and `back` show the version with push
   buttons, `iso` the version without. Screws are hidden in the renderings.
 - The printed parts have the material `PETG` (1.27 g/cm3) with their own appearance.
