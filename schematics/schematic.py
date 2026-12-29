@@ -90,11 +90,11 @@ for i, n in enumerate('1234'):
     sy = 340 + 40 * i
     wire([(x, pins[n]), (x, sy)], GREEN)
     add('circle', cx=x, cy=sy, r=3.5, fill=BLACK)
-    add('circle', cx=x - 30, cy=sy, r=3.5, fill=BLACK)
-    wire([(x - 30, sy), (x - 6, sy - 13)])
-    wire([(x - 30, sy), (G_X, sy)])
+    add('circle', cx=x - 20, cy=sy, r=3.5, fill=BLACK)  # closer than the next line (28)
+    wire([(x - 20, sy), (x - 4, sy - 11)])
+    wire([(x - 20, sy), (G_X, sy)])
     dot(G_X, sy)
-    text(x - 15, sy - 14, f'S{n}', 12, 'middle')
+    text(x - 14, sy - 14, f'S{n}', 12, 'middle')
 wire([(G_X, 340), (G_X, pins['G'])])
 
 # power LED with its series resistor, to be removed
@@ -183,7 +183,7 @@ variant(40, 'A: backlight through the I2C module', (
     'the backlight then stays on.'), True)
 variant(710, 'B: backlight directly from GPIO 32', (
     'D32 feeds the LED anode (upper pin), dimming with PWM.',
-    'Switches off after 10 s, fades in and out.',
+    'With push buttons: switches off after 10 s, fades in and out.',
     'The GPIO carries the LED current. The firmware lowers the',
     'drive strength, but that is no guaranteed current limit.'), False)
 

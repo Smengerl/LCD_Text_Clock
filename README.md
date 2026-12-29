@@ -151,7 +151,8 @@ You need [PlatformIO](https://platformio.org/). It downloads the required librar
 
 2. Open the project in PlatformIO.
 3. Check the settings in [src/lcd_text_clock_config.hpp](./src/lcd_text_clock_config.hpp):
-   - `HAS_BUTTONS`, `HAS_BACKLIGHT`: remove the line if you do not use the push buttons or the backlight control (see [Backlight](#backlight-two-variants))
+   - `HAS_BUTTONS`: **without the button module you must remove this line.** Otherwise the open inputs can flip the pages at random
+   - `HAS_BACKLIGHT`: remove the line if you do not use the backlight control (see [Backlight](#backlight-two-variants))
    - `BACKLIGHT_DRIVE_STRENGTH`: drive strength of GPIO 32 in backlight variant B
    - `TIMEZONE`, `NTP_SERVER`: the default is Central European Time and `pool.ntp.org`
    - `I2C_ADDRESS_LCD`: the default is `0x27`
