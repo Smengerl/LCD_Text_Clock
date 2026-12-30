@@ -5,6 +5,7 @@
 | Files | Source |
 | ----- | ------ |
 | `print/stl`, `print/png`, `print/zsb`, `print/rendering` | Fusion design `LCD`, [AutoExporter](#exporting-the-print-files) |
+| `print/gallery` (pictures in the README) | Fusion design `LCD`, [`print/render_gallery.py`](#gallery-renderings) |
 | `print/assembly.gif` | Fusion design `LCD`, storyboard `Drehbuch1`, [video](#assembly-animation) |
 | `print/fusion_export.f3z` | Fusion design `LCD`, [archive](#fusion-archive) |
 | `print/acrylic` | made by hand from the size of the component `_Acrylic`, see below |
@@ -86,3 +87,10 @@ converted to GIF.
 
 `print/fusion_export.f3z` is the complete design including the linked screws and the storyboard. Save the design first, wait
 until the upload is finished, then *File > Export*, type *f3z*, on the computer. If the file is empty, export again.
+
+## Gallery renderings
+
+`print/render_gallery.py` renders the README pictures with Fusion's local renderer. Run it after a change that shows: open
+`LCD` read-only and without unsaved changes, run the script in Fusion (MCP or *Scripts and Add-Ins*), then close the design
+**without saving**. Camera angles and exploded offsets are at the top of the script. It takes several minutes per picture if
+Fusion is in the background. `print/rendering` still comes from the AutoExporter and is not shown in the README.
