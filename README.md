@@ -4,16 +4,22 @@
 [![PlatformIO](https://img.shields.io/badge/ESP32-PlatformIO-green)](#software)
 [![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)](http://creativecommons.org/licenses/by-sa/4.0/)
 
-A clock that shows the time as text on a character LCD, built with an ESP32 and a 3D-printed housing.
+**Time, spelled out.** No hands, no digits: this clock simply tells you it is "ten past half seven". An ESP32, a character LCD and a printed housing make a desk clock that reads like a sentence.
 
-- Shows time and date as text like "five minutes to four" (the texts in the firmware are German)
-- Sets the time automatically via NTP
-- Animated transitions between texts
-- Optional: four push buttons to flip through pages with different information
-- Optional: with push buttons, the backlight dims and switches off automatically
-- Firmware for 16 × 2, 40 × 2 and 20 × 4 character displays; the housing is made for 20 × 4
+<img src="./print/gallery/hero.jpg" alt="Text clock with four push buttons showing the time in German words" width="820" />
+
+*Rendering, without the optional acrylic plate.*
+
+- **🔤 Words instead of digits** - Time and date as text like "five minutes to four" (the texts in the firmware are German)
+- **📶 Always right** - Sets the time via NTP
+- **✨ Alive** - Animated transitions between texts
+- **🔘 Your choice** - With four push buttons to flip through pages, or without
+- **💡 Considerate** - With push buttons, the backlight dims and switches off by itself
+- **🖥️ Flexible** - Firmware for 16 × 2, 40 × 2 and 20 × 4 displays; the housing is made for 20 × 4
 
 The project is meant as an example of how to present text nicely on an LCD. It is easy to extend and adapt to your own use case.
+
+## In real life
 
 | Without push buttons | With 4 push buttons |
 | -------------------- | ------------------- |
@@ -21,6 +27,8 @@ The project is meant as an example of how to present text nicely on an LCD. It i
 
 ## Table of Contents
 
+- [In real life](#in-real-life)
+- [Inside](#inside)
 - [Mechanics](#mechanics)
 - [Electronics](#electronics)
 - [Software](#software)
@@ -32,36 +40,38 @@ The project is meant as an example of how to present text nicely on an LCD. It i
 - [License](#license)
 - [Authors](#authors)
 
+## Inside
+
+Five layers from front to back: the front, the optional tinted acrylic plate, the display, the ESP32 and the back. The button unit slides into the top.
+
+<img src="./print/gallery/exploded.jpg" alt="Exploded view of the clock with all layers and screws" width="820" />
+
+| ESP32 and buttons in the back | Version without push buttons | Back with cooling slots |
+| :---: | :---: | :---: |
+| <img src="./print/gallery/inside.jpg" width="270" alt="Open back with ESP32 and button unit"> | <img src="./print/gallery/plain.jpg" width="270" alt="Clock without push buttons"> | <img src="./print/gallery/back.jpg" width="270" alt="Back of the clock"> |
+
 ## Mechanics
 
-The housing consists of a front (upper part) and a back (lower part). There are two versions, with and without push buttons (the isometric views show the one without).
+The housing consists of a front (upper part) and a back (lower part). There are two versions, with and without push buttons.
 
 | Front | Back | Isometric |
 | ----- | ---- | --------- |
-| ![Front, rendering](./print/rendering/front.png) | ![Back, rendering](./print/rendering/back.png) | ![Isometric view, rendering](./print/rendering/iso.png) |
 | ![Front, photo](./print/photos/front.jpg) | ![Back, photo](./print/photos/back.jpg) | ![Isometric view, photo](./print/photos/iso.jpg) |
 
 ### 3D-printed parts
 
 Print the parts of **one** version, each once. The files are in `print/stl`, already in print orientation: load them as they are. The pictures show each part on the print bed.
 
-**With push buttons**
-
-| Part | On the print bed | Time | Weight |
-| ---- | ---------------- | ---- | ------ |
-| [Upper_part.stl](./print/stl/Upper_part.stl) | <img src="./print/png/Upper_part.png" alt="Upper part" width="250"/> | 1 h 16 min | 37 g |
-| [Lower_part.stl](./print/stl/Lower_part.stl) | <img src="./print/png/Lower_part.png" alt="Lower part" width="250"/> | 60 min | 29 g |
-| [Pushbutton_base.stl](./print/stl/Pushbutton_base.stl) | <img src="./print/png/Pushbutton_base.png" alt="Push button base" width="250"/> | 20 min | 5.1 g |
-| [Pushbutton_cover.stl](./print/stl/Pushbutton_cover.stl) | <img src="./print/png/Pushbutton_cover.png" alt="Push button cover" width="250"/> | 20 min | 3.3 g |
-| **Total** | | **2 h 56 min** | **74 g** |
-
-**Without push buttons**
-
-| Part | On the print bed | Time | Weight |
-| ---- | ---------------- | ---- | ------ |
-| [Upper_part_nobuttons.stl](./print/stl/Upper_part_nobuttons.stl) | <img src="./print/png/Upper_part_nobuttons.png" alt="Upper part without push buttons" width="250"/> | 1 h 13 min | 39 g |
-| [Lower_part_nobuttons.stl](./print/stl/Lower_part_nobuttons.stl) | <img src="./print/png/Lower_part_nobuttons.png" alt="Lower part without push buttons" width="250"/> | 56 min | 28 g |
-| **Total** | | **2 h 9 min** | **67 g** |
+| Part | On the print bed | Version | Time | Weight |
+| ---- | ---------------- | ------- | ---- | ------ |
+| [Upper_part.stl](./print/stl/Upper_part.stl) | <img src="./print/png/Upper_part.png" alt="Upper part" width="250"/> | with buttons | 1 h 16 min | 37 g |
+| [Lower_part.stl](./print/stl/Lower_part.stl) | <img src="./print/png/Lower_part.png" alt="Lower part" width="250"/> | with buttons | 60 min | 29 g |
+| [Pushbutton_base.stl](./print/stl/Pushbutton_base.stl) | <img src="./print/png/Pushbutton_base.png" alt="Push button base" width="250"/> | with buttons | 20 min | 5.1 g |
+| [Pushbutton_cover.stl](./print/stl/Pushbutton_cover.stl) | <img src="./print/png/Pushbutton_cover.png" alt="Push button cover" width="250"/> | with buttons | 20 min | 3.3 g |
+| [Upper_part_nobuttons.stl](./print/stl/Upper_part_nobuttons.stl) | <img src="./print/png/Upper_part_nobuttons.png" alt="Upper part without push buttons" width="250"/> | without buttons | 1 h 13 min | 39 g |
+| [Lower_part_nobuttons.stl](./print/stl/Lower_part_nobuttons.stl) | <img src="./print/png/Lower_part_nobuttons.png" alt="Lower part without push buttons" width="250"/> | without buttons | 56 min | 28 g |
+| **Total with buttons** | | | **2 h 56 min** | **74 g** |
+| **Total without buttons** | | | **2 h 9 min** | **67 g** |
 
 **Print settings**
 
@@ -210,7 +220,7 @@ The firmware is split into layers, so most additions touch one or two files. All
 
 Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for details and follow the [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
 
-The housing is designed in Autodesk Fusion. The complete design, including the storyboard of the assembly animation, is in [fusion_export.f3z](./print/fusion_export.f3z). STL files and pictures are exported with my [AutoExporter add-in](https://github.com/Smengerl/fusion-exporter). [CLAUDE.md](./CLAUDE.md) describes how to regenerate each file.
+The housing is designed in Autodesk Fusion. The complete design, including the storyboard of the assembly animation, is in [fusion_export.f3z](./print/fusion_export.f3z). STL files and part pictures are exported with my [AutoExporter add-in](https://github.com/Smengerl/fusion-exporter), the gallery renderings come from [render_gallery.py](./print/render_gallery.py). [CLAUDE.md](./CLAUDE.md) describes how to regenerate each file.
 
 ## Acknowledgements
 
