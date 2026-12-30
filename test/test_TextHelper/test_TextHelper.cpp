@@ -16,8 +16,8 @@
 #include <freertos/semphr.h>
 
 
-#include "TextHelper.hpp"
-#include "TextHelper.cpp"
+#include "pages/TextHelper.hpp"
+#include "pages/TextHelper.cpp"
 
 
 

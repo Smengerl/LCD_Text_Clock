@@ -16,8 +16,9 @@
 #include <freertos/semphr.h>
 
 
-#include "TextAnimation.hpp"
-#include "TextAnimation.cpp"
+#include "animation/TextAnimation.hpp"
+#include "animation/TextAnimation.cpp"
+#include "animation/Effects.cpp"
 
 
 void setUp(void) {
@@ -29,69 +30,32 @@ void tearDown(void) {
 }
 
 
-#ifdef CMAKE_TESTS
-TEST_CASE("Animation state", "[TextAnimation.hpp]") {
-#else
 void test_animationState() {
-#endif
     TextAnimation animation(20, 4);
 
-    animation.start(4, ANIMATION_TYPE_WRITE);
-    TEST_ASSERT_FALSE(animation.isEnded());
-
-    animation.tick();
-    TEST_ASSERT_FALSE(animation.isEnded());
-
-    animation.tick();
-    TEST_ASSERT_FALSE(animation.isEnded());
-
-    animation.tick();
-    TEST_ASSERT_FALSE(animation.isEnded());
-
-    animation.tick();
+    animation.start({ effects::write, 4 });
+    for (int frame = 0; frame < 4; frame++) {
+        TEST_ASSERT_FALSE(animation.isEnded());
+        animation.tick();
+    }
     TEST_ASSERT_TRUE(animation.isEnded());
 
-    animation.stop();
-    TEST_ASSERT_TRUE(animation.isEnded());
-
-    animation.start(4, ANIMATION_TYPE_WRITE);
-    TEST_ASSERT_FALSE(animation.isEnded());
-
+    animation.start({ effects::write, 4 });
     animation.stop();
     TEST_ASSERT_TRUE(animation.isEnded());
 }
 
-#ifdef CMAKE_TESTS
-TEST_CASE("Animation Type Write", "[TextAnimation.hpp]") {
-#else
-void test_animationWrite() {
-#endif
+void test_animationOverlayRight() {
     TextAnimation animation(5, 2);
+    animation.start({ effects::overlayRight, 4 });
 
-    animation.start(4, ANIMATION_TYPE_WRITE);
-
-    char dest[11];
-    char s1[] = "AAAAABBBBB";
-    char s2[] = "CCCCCDDDDD";
-
-    animation.apply(dest, s1, s2);
-
-    TEST_ASSERT_EQUAL_STRING("AAAAABBBBB", dest);
-
-    animation.tick();
-    TEST_ASSERT_EQUAL_STRING("CAAAADBBBB", dest);
-
-    animation.tick();
-    TEST_ASSERT_EQUAL_STRING("CCAAADDBBB", dest);
-
-    animation.tick();
-    TEST_ASSERT_EQUAL_STRING("CCCAADDDBB", dest);
-
-    animation.tick();
-    TEST_ASSERT_EQUAL_STRING("CCCCADDDDB", dest);
-
-    animation.tick();
-    TEST_ASSERT_EQUAL_STRING("CCCCCDDDDD", dest);
+    char dest[11] = "";
+    const char *expected[] = { "CCAAADDBBB", "CCCAADDDBB", "CCCCADDDDB", "CCCCCDDDDD" };
+    for (const char *frame : expected) {
+        animation.tick();
+        animation.apply(dest, "AAAAABBBBB", "CCCCCDDDDD");
+        TEST_ASSERT_EQUAL_STRING(frame, dest);
+    }
 }
 
 
@@ -104,7 +68,7 @@ void setup() {
     UNITY_BEGIN();
 
     RUN_TEST(test_animationState);
-    RUN_TEST(test_animationWrite);
+    RUN_TEST(test_animationOverlayRight);
 
     UNITY_END();
 }
