@@ -6,6 +6,7 @@
 #include "TextAnimation.hpp"
 #include "TextAlignments.hpp"
 
+#include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <WiFiManager.h>
 #include <WiFi.h>
@@ -92,11 +93,40 @@ uint32_t displayOnUntil = 0;
 
 
 
+// Bits of the PCF8574 port: data is on the upper four
+#define LCD_BIT_RS        0x01
+#define LCD_BIT_EN        0x04
+#define LCD_BIT_BACKLIGHT 0x08
+
+/** Appends one byte for the display to the running I2C transmission: two half bytes, each clocked in with EN */
+static void queueLcdByte(uint8_t value, uint8_t rs) {
+  const uint8_t half[2] = { (uint8_t)(value & 0xF0), (uint8_t)(value << 4) };
+  for (uint8_t h : half) {
+    Wire.write(h | rs | LCD_BIT_BACKLIGHT | LCD_BIT_EN);
+    Wire.write(h | rs | LCD_BIT_BACKLIGHT);
+  }
+}
+
+/**
+ * Writes like lcd.printstr() from (0, 0), but sends one display line per I2C transmission. The library uses six
+ * transmissions per character, which takes about 150 ms for 80 characters.
+ */
+void writeLcd(const char *s) {
+  const int length = strnlen(s, LCD_CHAR_PER_LINE * LCD_LINES);
+  // 20 characters are one line of a 20 x 4 display, in the order of its memory: line 1, 3, 2, 4
+  for (int start = 0; start < length; start += 20) {
+    Wire.beginTransmission(I2C_ADDRESS_LCD);
+    // The display memory continues at the second row address after 40 characters
+    queueLcdByte(0x80 | (start < 40 ? start : 0x40 + start - 40), 0);
+    for (int i = start; i < min(start + 20, length); i++) queueLcdByte((uint8_t) s[i], LCD_BIT_RS);
+    Wire.endTransmission();
+  }
+}
+
 void printToLcd(char *s) {
   char buf[STRING_BUFFER_SIZE];
   formatString(buf, s, LCD_CHAR_PER_LINE, LCD_LINES, weights);
-  lcd.setCursor(0, 0);
-  lcd.printstr(buf);
+  writeLcd(buf);
 }
 
 
@@ -631,8 +661,7 @@ void loop() {
     animation.tick();
     animation.apply(s1, last_stable_text, s2);
 
-    lcd.setCursor(0, 0);
-    lcd.printstr(s1);
+    writeLcd(s1);
 
     // if this was last frame and animation has now ended, then store the final state
     if (animation.isEnded()) {
