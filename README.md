@@ -185,9 +185,26 @@ If the display lights up but shows no text, set the contrast with a small screwd
 
 ## Customization ideas
 
+The firmware is split into layers, so most additions touch one or two files. All paths are in `src`.
+
+| Folder or file | Task |
+| -------------- | ---- |
+| `Setup.cpp` | The pages of this clock and what the buttons do |
+| `pages/` | One function each, e.g. time and date. A page only writes text |
+| `animation/` | Effects and their playback |
+| `input/` | Short and long button presses |
+| `display/` | LCD driver with line cache, backlight |
+| `app/`, `system/` | Page changes and animations; WiFi and time |
+
+- **New page:** derive from `Page`, implement `text()` and add an instance to `PAGES` in `Setup.cpp`.
+- **New effect:** write a function that returns the character of one cell (`animation/Effects.cpp`) and use it in a
+  `Transition`, in the configuration or in the `textChange()` of a page.
+- **New button action:** add a line to `BINDINGS` in `Setup.cpp`. Buttons 2 and 3 are free. A page can also use the
+  buttons itself while it is shown (`onButton()`).
+
 - Add more pages, e.g. sensor data or a weather forecast with custom characters
 - Write your own animations for text transitions
-- Translate the texts (`src/TextHelper.cpp`)
+- Translate the texts (`src/pages/TextHelper.cpp`)
 
 ## Development
 

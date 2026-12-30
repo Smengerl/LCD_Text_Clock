@@ -1,5 +1,6 @@
 
-#include "TextAnimation.hpp"
+#pragma once
+#include "animation/Effects.hpp"
 
 
 
@@ -13,12 +14,7 @@
 // Smart background light
 #define HAS_BACKLIGHT
 
-// Pages
-#define HAS_PAGE_TIME
-#define HAS_PAGE_DATE
-
-// Page to start with
-#define START_PAGE PAGE_TIME
+// Pages and button bindings: see Setup.cpp
 
 
 // ***********************************************************
@@ -125,7 +121,7 @@
 
 
 // Animation type when going to next page
-#define ANIMATION_NEXT_PAGE_TYPE ANIMATION_TYPE_OVERLAY_RIGHT
+#define ANIMATION_NEXT_PAGE_TYPE effects::overlayRight
 
 // Number of frames in animation when going to the next page
 #define ANIMATION_NEXT_PAGE_FRAMES 10
@@ -133,7 +129,7 @@
 
 
 // Animation type when going to previous page
-#define ANIMATION_PREVIOUS_PAGE_TYPE ANIMATION_TYPE_OVERLAY_LEFT 
+#define ANIMATION_PREVIOUS_PAGE_TYPE effects::overlayLeft 
 
 // Number of frames in animation when going to the next page
 #define ANIMATION_PREVIOUS_PAGE_FRAMES 10
@@ -141,7 +137,7 @@
 
 
 // Animation type when text in page is changed
-#define ANIMATION_TEXT_CHANGE_TYPE ANIMATION_TYPE_MATRIX
+#define ANIMATION_TEXT_CHANGE_TYPE effects::matrix
 
 // Number of frames when text in page is changed
 #define ANIMATION_TEXT_CHANGE_FRAMES 20
